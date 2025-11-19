@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outcome 1 - Animal Productivity Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e9ecef;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .controls {
+            padding: 20px 30px;
+            background: #fff;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .output {
+            margin-bottom: 30px;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .output:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .output-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .output-header:hover {
+            background: linear-gradient(135deg, #5568d3 0%, #653a8b 100%);
+        }
+
+        .output-title {
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .output-header.collapsed .toggle-icon {
+            transform: rotate(-90deg);
+        }
+
+        .output-body {
+            padding: 25px;
+            display: block;
+        }
+
+        .output-body.collapsed {
+            display: none;
+        }
+
+        .output-description {
+            font-size: 1.05em;
+            color: #495057;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .activity {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #28a745;
+        }
+
+        .activity-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #28a745;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .activity-description {
+            color: #495057;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .sub-activity {
+            margin: 15px 0 15px 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .sub-activity-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+
+        .sub-activity-description {
+            color: #6c757d;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+        }
+
+        .tasks {
+            margin-left: 20px;
+        }
+
+        .task {
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: #fff;
+            border-left: 3px solid #17a2b8;
+            border-radius: 5px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .task:hover {
+            background: #e7f5ff;
+            transform: translateX(5px);
+        }
+
+        .task-number {
+            background: #17a2b8;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.85em;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .task-text {
+            flex: 1;
+            color: #495057;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .badge-output {
+            background: #667eea;
+            color: white;
+        }
+
+        .badge-activity {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-sub-activity {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .badge-task {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            opacity: 0.8;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .controls, .toggle-icon {
+                display: none;
+            }
+            .output-body {
+                display: block !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .controls {
+                flex-direction: column;
+            }
+            .search-box {
+                width: 100%;
+            }
+        }
+
+        .highlight {
+            background: yellow;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐄 OUTCOME 1</h1>
+            <p>More than ninety percent of dairy AI bulls at national AI stations are top bulls selected and certified based on genomic predictions</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-number">7</span>
+                <span class="stat-label">Outputs</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">7</span>
+                <span class="stat-label">Activities</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">15</span>
+                <span class="stat-label">Sub-activities</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">188</span>
+                <span class="stat-label">Tasks</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="expandAll()">📂 Expand All</button>
+            <button class="btn btn-secondary" onclick="collapseAll()">📁 Collapse All</button>
+            <button class="btn btn-secondary" onclick="window.print()">🖨️ Print</button>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search tasks, activities, or outputs..." onkeyup="searchContent()">
+            </div>
+        </div>
+
+        <div class="content" id="mainContent">
+            <!-- OUTPUT 1.1 -->
+            <div class="output" data-output="1.1">
+                <div class="output-header" onclick="toggleOutput(this)">
+                    <div>
+                        <span class="output-title">OUTPUT 1.1</span>
+                        <span class="badge badge-output">Genomic Pipeline</span>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="output-body">
+                    <div class="output-description">
+                        <strong>Description:</strong> A functional genomic prediction pipeline for multi-trait evaluation (production, health, resilience and climate adaptation) fully operational by 2027.
+                    </div>
+
+                    <div class="activity">
+                        <div class="activity-title">
+                            🎯 Activity 1.1
+                            <span class="badge badge-activity">Main Activity</span>
+                        </div>
+                        <div class="activity-description">
+                            Develop the current within-country genomic pipeline into a multi-trait genomic system that includes production, health, resilience and traits related to mitigating climate change.
+                        </div>
+
+                        <!-- Sub-activity 1.1.1 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.1.1
+                                <span class="badge badge-sub-activity">Sampling & Genotyping</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                Design sampling and genotyping strategies for 2000 animals in the first year and 2500 animals in the second and third years for Ethiopia and Nigeria. Kenya: 2500 animals annually. Tanzania, Uganda, Rwanda: 2000 animals in first year.
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Develop sampling protocol and strategy document for each target country</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Design stratification approach across smallholder and medium-larger farms</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Coordinate with ARIs and NARES partners for farm selection</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Prepare genotyping lab arrangements and contracts</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Establish validation population of 1000 animals per country</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Set up data collection templates and quality control procedures</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Develop timeline and budget for animal sampling across 3 years</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">8</span>
+                                    <span class="task-text">Ensure all breed compositions are captured in sampling design</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-activity 1.1.2 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.1.2
+                                <span class="badge badge-sub-activity">Natural Mating Bulls</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                Identify bulls used for natural mating in the farms involved in the project and genotype such bulls for genomic profiling.
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Create survey tool to identify natural mating bulls on farms</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Conduct farm visits to identify and register natural mating bulls</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Collect DNA samples (hair/blood) from identified bulls</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Process and submit samples to genotyping laboratory</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Create database of natural mating bulls with pedigree information</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Generate genomic profiles for natural mating bulls</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Prepare bull genomic profile reports for farmers</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-activity 1.1.3 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.1.3
+                                <span class="badge badge-sub-activity">Bi-annual Evaluations</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                Undertake genomic predictions twice annually in each country to ensure young promising bulls of high genetic merit are identified quickly for enrolment into National AI centers.
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Set up bi-annual genomic evaluation schedule (dates in Jan/Feb and July/Aug)</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Prepare and clean phenotypic data for evaluations</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Quality control genotype data before each evaluation round</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Run genomic prediction models for all traits</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Generate ranked lists of bulls by genetic merit</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Validate prediction accuracies using validation population</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Prepare bull catalogs with genomic breeding values</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">8</span>
+                                    <span class="task-text">Communicate results to National AI centers</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">9</span>
+                                    <span class="task-text">Coordinate bull enrollment into AI centers</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">10</span>
+                                    <span class="task-text">Document and archive evaluation results</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-activity 1.1.4 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.1.4
+                                <span class="badge badge-sub-activity">Commercial Partnerships</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                Initiate partnership with private companies to establish a business model to offer a commercial genotype service for breed composition determination and genomic evaluation.
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Identify potential private sector partners for genotyping services</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Develop business model framework and financial projections</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Prepare partnership proposal documents</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Conduct meetings with potential partner companies</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Negotiate terms of service agreements</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Set up pricing structure for commercial genotyping services</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Develop marketing materials for commercial service</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">8</span>
+                                    <span class="task-text">Pilot commercial service with selected farmer groups</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">9</span>
+                                    <span class="task-text">Establish quality assurance procedures for commercial service</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">10</span>
+                                    <span class="task-text">Create sustainability plan for long-term service delivery</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OUTPUT 1.2 -->
+            <div class="output" data-output="1.2">
+                <div class="output-header" onclick="toggleOutput(this)">
+                    <div>
+                        <span class="output-title">OUTPUT 1.2</span>
+                        <span class="badge badge-output">Multi-Country Pipeline</span>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="output-body">
+                    <div class="output-description">
+                        <strong>Description:</strong> A multi-country genomic prediction pipeline based on a reference population of 23,000 animals, producing a ranked list of top 20 bulls enrolled in National AI Centers across target countries.
+                    </div>
+
+                    <div class="activity">
+                        <div class="activity-title">
+                            🎯 Activity 1.2
+                            <span class="badge badge-activity">Main Activity</span>
+                        </div>
+                        <div class="activity-description">
+                            Investigate and develop multi-country genomic prediction systems on a trait basis for Ethiopia and Kenya in the second year, initially focusing on major traits of production, health and resilience.
+                        </div>
+
+                        <!-- Sub-activity 1.2.1 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.2.1
+                                <span class="badge badge-sub-activity">Implementation</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                Implement multi-country genomic predictions in the second year of the project.
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Review single-country genomic evaluation results from Year 1</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Design multi-country genomic prediction methodology</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Harmonize phenotype definitions across countries</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Combine genotype data from Ethiopia and Kenya</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Develop and test multi-country prediction models</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Run multi-country genomic evaluations</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Compare accuracies between single and multi-country evaluations</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">8</span>
+                                    <span class="task-text">Validate multi-country predictions</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">9</span>
+                                    <span class="task-text">Document methodology and results</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">10</span>
+                                    <span class="task-text">Prepare for Tanzania data integration in Year 3</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-activity 1.2.2 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.2.2
+                                <span class="badge badge-sub-activity">Bull Enrollment</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                Annually, approximately 20 top-ranked bulls enrolled in AI centers in each country with about 15 bulls selected from within-country genomic predictions, and 5 bulls from multi-country genomic predictions.
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Establish bull selection criteria and thresholds</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Generate ranked bull lists from within-country evaluations (identify top 15)</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Generate ranked bull lists from multi-country evaluations (identify top 5)</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Prepare combined list of 20 bulls per country</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Verify bull health and fertility status</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Coordinate with National AI centers for bull enrollment</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Arrange bull transport and quarantine procedures</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">8</span>
+                                    <span class="task-text">Process bull entry documentation</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">9</span>
+                                    <span class="task-text">Initiate semen collection protocols</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">10</span>
+                                    <span class="task-text">Monitor bull performance at AI centers</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">11</span>
+                                    <span class="task-text">Update bull catalog and disseminate to stakeholders</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-activity 1.2.3 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.2.3
+                                <span class="badge badge-sub-activity">Natural Mating Bull Rankings</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                Provide ranking for bulls used for natural mating and send information to regions where bulls are used through the data capture agents/system.
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Generate genomic breeding values for natural mating bulls</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Create regional ranking lists for natural mating bulls</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Prepare farmer-friendly bull ranking reports</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Train data capture agents on bull ranking information</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Develop communication materials for farmers</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Distribute ranking information through data capture system</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Conduct regional farmer meetings to share rankings</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">8</span>
+                                    <span class="task-text">Set up feedback mechanism from farmers</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">9</span>
+                                    <span class="task-text">Monitor use of ranked bulls for natural mating</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">10</span>
+                                    <span class="task-text">Update rankings quarterly based on new data</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OUTPUT 1.3 -->
+            <div class="output" data-output="1.3">
+                <div class="output-header" onclick="toggleOutput(this)">
+                    <div>
+                        <span class="output-title">OUTPUT 1.3</span>
+                        <span class="badge badge-output">INTERBULL Integration</span>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="output-body">
+                    <div class="output-description">
+                        <strong>Description:</strong> System for genomic profiling of foreign bulls established and integrated with INTERBULL by 2027 detailing the genetic relationships between East Africa dairy cattle and global population.
+                    </div>
+
+                    <div class="activity">
+                        <div class="activity-title">
+                            🎯 Activity 1.3
+                            <span class="badge badge-activity">Main Activity</span>
+                        </div>
+                        <div class="activity-description">
+                            Incorporate foreign bulls into the genomic selection systems through the inclusion of daughter's performance in participating countries in the genomic pipeline and use SNP effects from the systems to predict their genetic merit.
+                        </div>
+
+                        <!-- Sub-activity 1.3.1 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.3.1
+                                <span class="badge badge-sub-activity">Economic Index</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                Derive an economic index for the ranking of all bulls (national and international) used in AI stations (link to activity 3.2).
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Review international breeding objective frameworks (e.g., Nordic Total Merit)</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Conduct stakeholder consultations on trait priorities and economic values</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Collect market data on milk prices, input costs, and economic parameters</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Calculate economic weights for each trait in the selection index</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Develop multi-trait selection index formula</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Test index calculations with current bull population</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Validate index with farmer preferences and market realities</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">8</span>
+                                    <span class="task-text">Prepare documentation of index methodology</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">9</span>
+                                    <span class="task-text">Coordinate with Activity 3.2 team on trait definitions</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">10</span>
+                                    <span class="task-text">Publish index methodology and weights</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-activity 1.3.2 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.3.2
+                                <span class="badge badge-sub-activity">Foreign Bull Evaluation</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                Implement genomic evaluations with daughters of foreign bulls or predict foreign bull GEBV using SNP effects.
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Identify foreign bulls with daughters in target countries</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Collect daughter performance data for foreign bulls</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Link daughters to foreign bull pedigrees</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Incorporate foreign bull daughters in genomic evaluations</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Obtain SNP genotypes of foreign bulls (from international databases)</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Predict GEBVs for foreign bulls using local SNP effects</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Compare foreign bull evaluations with national scale</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">8</span>
+                                    <span class="task-text">Rank foreign bulls against local bulls</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">9</span>
+                                    <span class="task-text">Prepare foreign bull catalog with African-scale GEBVs</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">10</span>
+                                    <span class="task-text">Validate foreign bull predictions with daughter performance</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-activity 1.3.3 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.3.3
+                                <span class="badge badge-sub-activity">INTERBULL Submission</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                Submit genomic breeding values for bulls from the multi-country evaluations to an INTERBULL test run in the 3rd year of the project.
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Review INTERBULL submission requirements and data formats</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Prepare data files according to INTERBULL specifications</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Document evaluation methodology for INTERBULL</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Establish contact with INTERBULL secretariat</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Submit test run application to INTERBULL</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Prepare and submit required data files</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Respond to INTERBULL queries and data validation issues</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">8</span>
+                                    <span class="task-text">Analyze INTERBULL test run results</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">9</span>
+                                    <span class="task-text">Address any technical issues identified in test run</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">10</span>
+                                    <span class="task-text">Prepare report on INTERBULL integration outcomes</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">11</span>
+                                    <span class="task-text">Plan for full INTERBULL membership application</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OUTPUT 1.4 -->
+            <div class="output" data-output="1.4">
+                <div class="output-header" onclick="toggleOutput(this)">
+                    <div>
+                        <span class="output-title">OUTPUT 1.4</span>
+                        <span class="badge badge-output">AGENES Platform</span>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="output-body">
+                    <div class="output-description">
+                        <strong>Description:</strong> Web-based genetic and genomic systems piloted and operationalized at ILRI in 2026 and tested for adoption by national breeding authorities in at least 2 project countries.
+                    </div>
+
+                    <div class="activity">
+                        <div class="activity-title">
+                            🎯 Activity 1.4
+                            <span class="badge badge-activity">Main Activity</span>
+                        </div>
+                        <div class="activity-description">
+                            In collaboration with SRUC and CTLGH dairy pillar, pilot the use of a web-based genomic prediction pipeline called the Africa Genetic Evaluation Services (AGENES), initially in Kenya, and Ethiopia in the first year of the project.
+                        </div>
+
+                        <!-- Sub-activity 1.4.1 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.4.1
+                                <span class="badge badge-sub-activity">System Setup & Training</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                System set-up, training and building capacity of national partners on functionality of AGENES.
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Set up AGENES server infrastructure at ILRI</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Install and configure AGENES software</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Develop user manuals and documentation for AGENES</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Design AGENES training curriculum</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Identify national partners to be trained (from Kenya and Ethiopia)</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Conduct initial AGENES training workshop for national partners</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Provide hands-on practice sessions with real data</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">8</span>
+                                    <span class="task-text">Set up user accounts and access permissions for national partners</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">9</span>
+                                    <span class="task-text">Upload country data to AGENES system</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">10</span>
+                                    <span class="task-text">Conduct pilot genomic evaluations using AGENES</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">11</span>
+                                    <span class="task-text">Troubleshoot technical issues with national partners</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">12</span>
+                                    <span class="task-text">Provide ongoing technical support and mentorship</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">13</span>
+                                    <span class="task-text">Evaluate user feedback and system performance</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">14</span>
+                                    <span class="task-text">Plan for system handover to national authorities</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OUTPUT 1.5 -->
+            <div class="output" data-output="1.5">
+                <div class="output-header" onclick="toggleOutput(this)">
+                    <div>
+                        <span class="output-title">OUTPUT 1.5</span>
+                        <span class="badge badge-output">Training & Capacity Building</span>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="output-body">
+                    <div class="output-description">
+                        <strong>Description:</strong> Annual training courses on genetic and genomic resources delivered starting in 2026, with resources hosted online via the African Animal Breeders Network (AABNet).
+                    </div>
+
+                    <div class="activity">
+                        <div class="activity-title">
+                            🎯 Activity 1.5
+                            <span class="badge badge-activity">Main Activity</span>
+                        </div>
+                        <div class="activity-description">
+                            Provide annual training course on genetics and genomics, data handling as technical support to countries, in partnership with CTLGH, and strengthen the capacities of NARES and Farmer organizations.
+                        </div>
+
+                        <div class="tasks">
+                            <div class="task">
+                                <span class="task-number">1</span>
+                                <span class="task-text">Develop comprehensive genetics and genomics training curriculum</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">2</span>
+                                <span class="task-text">Prepare training modules on quantitative genetics</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">3</span>
+                                <span class="task-text">Develop genomic selection training materials</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">4</span>
+                                <span class="task-text">Create data handling and quality control training modules</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">5</span>
+                                <span class="task-text">Design bull certification training content</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">6</span>
+                                <span class="task-text">Partner with CTLGH to co-develop training materials</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">7</span>
+                                <span class="task-text">Identify target participants from NARES and farmer organizations</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">8</span>
+                                <span class="task-text">Organize annual training workshop (venue, dates, logistics)</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">9</span>
+                                <span class="task-text">Deliver in-person training course (5-7 days)</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">10</span>
+                                <span class="task-text">Conduct practical sessions with real datasets</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">11</span>
+                                <span class="task-text">Develop online learning modules for AABNet platform</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">12</span>
+                                <span class="task-text">Upload training resources to AABNet website</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">13</span>
+                                <span class="task-text">Create video tutorials and webinars</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">14</span>
+                                <span class="task-text">Establish online discussion forums for participants</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">15</span>
+                                <span class="task-text">Provide post-training mentorship and support</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">16</span>
+                                <span class="task-text">Conduct training evaluation and collect feedback</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">17</span>
+                                <span class="task-text">Update training materials based on feedback</span>
+                            </div>
+                            <div class="task">
+                                <span class="task-number">18</span>
+                                <span class="task-text">Plan next year's training course</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OUTPUT 1.6 -->
+            <div class="output" data-output="1.6">
+                <div class="output-header" onclick="toggleOutput(this)">
+                    <div>
+                        <span class="output-title">OUTPUT 1.6</span>
+                        <span class="badge badge-output">Policy Development</span>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="output-body">
+                    <div class="output-description">
+                        <strong>Description:</strong> National breeding policies and standards developed, endorsed and accessible via ILRI CGSpace by 2027.
+                    </div>
+
+                    <div class="activity">
+                        <div class="activity-title">
+                            🎯 Activity 1.6
+                            <span class="badge badge-activity">Main Activity</span>
+                        </div>
+                        <div class="activity-description">
+                            Engage and influence Ministries of Agriculture and Livestock, and other appropriate stakeholders in target countries to develop, adopt and integrate supportive policies, standards and implementation frameworks.
+                        </div>
+
+                        <!-- Sub-activity 1.6.1 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.6.1
+                                <span class="badge badge-sub-activity">GLAD 4 Coordination</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                Coordinate with the Global Livestock Advocacy for Development 4 (GLAD 4) project component to establish and operationalize an action-oriented national task in Kenya and Nigeria for the development and alignment of legal policy frameworks.
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Establish contact with GLAD 4 project team</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Identify key policy gaps in animal ID and genetic certification</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Review existing policies and regulations in Kenya and Nigeria</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Benchmark international best practices for bull certification</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Draft policy recommendations for animal ID systems</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Draft genetic certification standards and procedures</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Form national task forces in Kenya and Nigeria</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">8</span>
+                                    <span class="task-text">Conduct policy stakeholder consultations</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">9</span>
+                                    <span class="task-text">Engage with Ministries of Agriculture and Livestock</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">10</span>
+                                    <span class="task-text">Present policy recommendations to government officials</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">11</span>
+                                    <span class="task-text">Facilitate policy review and adoption processes</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">12</span>
+                                    <span class="task-text">Support development of implementation frameworks</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">13</span>
+                                    <span class="task-text">Prepare policy briefs and advocacy materials</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">14</span>
+                                    <span class="task-text">Upload policy documents to ILRI CGSpace repository</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">15</span>
+                                    <span class="task-text">Disseminate policies through various channels</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">16</span>
+                                    <span class="task-text">Monitor policy implementation and impact</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OUTPUT 1.7 -->
+            <div class="output" data-output="1.7">
+                <div class="output-header" onclick="toggleOutput(this)">
+                    <div>
+                        <span class="output-title">OUTPUT 1.7</span>
+                        <span class="badge badge-output">Scaling & Sustainability</span>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="output-body">
+                    <div class="output-description">
+                        <strong>Description:</strong> Scaling the AGENES platform to other project countries in 2027 and the framework for multi-country evaluations by ILRI and partners. Collaborate agreement by mid-2027 for the parallel running of AGENES at AABNet.
+                    </div>
+
+                    <div class="activity">
+                        <div class="activity-title">
+                            🎯 Activity 1.7
+                            <span class="badge badge-activity">Main Activity</span>
+                        </div>
+                        <div class="activity-description">
+                            ILRI and partners will scale AGENES as a web-based within country evaluation service to countries in SSA and demonstrate the advantages of a multi-country evaluation.
+                        </div>
+
+                        <!-- Sub-activity 1.7.1 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.7.1
+                                <span class="badge badge-sub-activity">AGENES Scaling</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                ILRI & partners scale the AGENES to countries in SSA in last year of project.
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Identify additional SSA countries for AGENES scaling (Tanzania, Uganda, Rwanda)</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Assess technical capacity and data availability in new countries</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Conduct needs assessment missions to target countries</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Prepare country-specific AGENES implementation plans</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Set up AGENES access for new country partners</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Adapt AGENES for country-specific requirements</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Conduct training workshops in new countries</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">8</span>
+                                    <span class="task-text">Upload country data to AGENES system</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">9</span>
+                                    <span class="task-text">Support initial evaluations in new countries</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">10</span>
+                                    <span class="task-text">Document scaling process and lessons learned</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">11</span>
+                                    <span class="task-text">Develop sustainability plans for each country</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-activity 1.7.2 -->
+                        <div class="sub-activity">
+                            <div class="sub-activity-title">
+                                📋 Sub-activity 1.7.2
+                                <span class="badge badge-sub-activity">AABNet Collaboration</span>
+                            </div>
+                            <div class="sub-activity-description">
+                                For sustainability, activities 1.2 and 1.4 will be carried out in collaboration with AABNet. In the second year, undertake parallel evaluations using AGENES and multi-country genomic through AABNet's genetic evaluation pillar hosted by Egerton University, Kenya.
+                            </div>
+                            <div class="tasks">
+                                <div class="task">
+                                    <span class="task-number">1</span>
+                                    <span class="task-text">Establish formal collaboration agreement with AABNet</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">2</span>
+                                    <span class="task-text">Engage with Egerton University for hosting arrangements</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">3</span>
+                                    <span class="task-text">Set up AGENES infrastructure at Egerton University</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">4</span>
+                                    <span class="task-text">Transfer data and systems to AABNet</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">5</span>
+                                    <span class="task-text">Conduct parallel evaluations using both ILRI and AABNet systems</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">6</span>
+                                    <span class="task-text">Compare results from parallel evaluations</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">7</span>
+                                    <span class="task-text">Validate AABNet evaluation outputs</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">8</span>
+                                    <span class="task-text">Develop framework for multi-country evaluations through AABNet</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">9</span>
+                                    <span class="task-text">Prepare submission of results to INTERBULL (via ILRI initially)</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">10</span>
+                                    <span class="task-text">Document collaboration model for sustainability</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">11</span>
+                                    <span class="task-text">Develop long-term governance structure for AABNet evaluations</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">12</span>
+                                    <span class="task-text">Create business model for AABNet services</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">13</span>
+                                    <span class="task-text">Plan transition of responsibilities from ILRI to AABNet</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">14</span>
+                                    <span class="task-text">Establish quality assurance procedures for AABNet evaluations</span>
+                                </div>
+                                <div class="task">
+                                    <span class="task-number">15</span>
+                                    <span class="task-text">Prepare handover documentation and protocols</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Animal Productivity Project - Outcome 1</strong></p>
+            <p>International Livestock Research Institute (ILRI)</p>
+            <p>© 2025 | Genomic Selection for Improved Dairy Productivity</p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle individual output sections
+        function toggleOutput(header) {
+            header.classList.toggle('collapsed');
+            const body = header.nextElementSibling;
+            body.classList.toggle('collapsed');
+        }
+
+        // Expand all sections
+        function expandAll() {
+            document.querySelectorAll('.output-header').forEach(header => {
+                header.classList.remove('collapsed');
+                header.nextElementSibling.classList.remove('collapsed');
+            });
+        }
+
+        // Collapse all sections
+        function collapseAll() {
+            document.querySelectorAll('.output-header').forEach(header => {
+                header.classList.add('collapsed');
+                header.nextElementSibling.classList.add('collapsed');
+            });
+        }
+
+        // Search functionality
+        function searchContent() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const outputs = document.querySelectorAll('.output');
+            let hasResults = false;
+
+            // Remove previous highlights
+            document.querySelectorAll('.highlight').forEach(el => {
+                el.outerHTML = el.textContent;
+            });
+
+            if (searchText.length < 2) {
+                outputs.forEach(output => {
+                    output.style.display = 'block';
+                });
+                return;
+            }
+
+            outputs.forEach(output => {
+                const text = output.textContent.toLowerCase();
+                if (text.includes(searchText)) {
+                    output.style.display = 'block';
+                    hasResults = true;
+                    
+                    // Expand the output if collapsed
+                    const header = output.querySelector('.output-header');
+                    const body = output.querySelector('.output-body');
+                    header.classList.remove('collapsed');
+                    body.classList.remove('collapsed');
+
+                    // Highlight matching text
+                    highlightText(output, searchText);
+                } else {
+                    output.style.display = 'none';
+                }
+            });
+
+            // Show no results message if needed
+            if (!hasResults) {
+                const noResults = document.querySelector('.no-results');
+                if (!noResults) {
+                    const msg = document.createElement('div');
+                    msg.className = 'no-results';
+                    msg.textContent = 'No results found for "' + searchText + '"';
+                    document.getElementById('mainContent').prepend(msg);
+                }
+            } else {
+                const noResults = document.querySelector('.no-results');
+                if (noResults) noResults.remove();
+            }
+        }
+
+        function highlightText(element, searchText) {
+            const tasks = element.querySelectorAll('.task-text, .sub-activity-description, .activity-description');
+            tasks.forEach(task => {
+                const text = task.textContent;
+                const lowerText = text.toLowerCase();
+                const index = lowerText.indexOf(searchText);
+                
+                if (index !== -1) {
+                    const before = text.substring(0, index);
+                    const match = text.substring(index, index + searchText.length);
+                    const after = text.substring(index + searchText.length);
+                    task.innerHTML = before + '<span class="highlight">' + match + '</span>' + after;
+                }
+            });
+        }
+
+        // Initialize - collapse all on load
+        window.addEventListener('load', function() {
+            collapseAll();
+        });
+    </script>
+</body>
+</html>
